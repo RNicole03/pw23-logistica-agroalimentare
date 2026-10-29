@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pianificazione e Confronto Economico Percorsi di Consegna - AgroBio Valli Bolognesi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge-tag">Project Work Pegaso PW 23 &bull; CdS L-31</span>
+            <h1>Pianificazione e Confronto Economico dei Percorsi di Consegna Agroalimentare</h1>
+            <p class="subtitle">Modellazione combinatoria TSP / VRP, risoluzione ad enumerazione esaustiva in Python e analisi di sensitivit&agrave; economica per l'impresa AgroBio Valli Bolognesi S.r.l. a Molinella (BO).</p>
+            <div class="hero-meta">
+                <div><span>Corso di Studio:</span> Informatica per le Aziende Digitali (L-31)</div>
+                <div><span>Tema Accademico:</span> Tema n. 1 - La digitalizzazione dell'impresa</div>
+                <div><span>Anno Accademico:</span> 2026/2027</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="#contesto" class="active">Contesto & Impresa</a>
+            <a href="#dati-istanza">Dati & Fonti Cartografiche</a>
+            <a href="#visualizzazione-percorsi">Mappa Topologica & Percorsi</a>
+            <a href="#confronto-economico">Confronto Economico Dinamico</a>
+            <a href="#modello-metodologia">Metodologia & Vincoli</a>
+            <a href="#istruzioni-codice">Istruzioni d'Uso & File</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- Sezione 1: Contesto e Presentazione Aziendale -->
+        <section id="contesto" class="card">
+            <h2>1. Contesto Logistico e Profilo Aziendale</h2>
+            <p class="desc">Inquadramento della catena del valore e delle peculiarit&agrave; distributive nel settore agroalimentare a filiera corta.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem;">L'Impresa: AgroBio Valli Bolognesi S.r.l.</h3>
+                    <p style="margin-bottom: 0.75rem; text-align: justify;">
+                        <strong>AgroBio Valli Bolognesi S.r.l.</strong> &egrave; un'impresa agroalimentare con sede operativa e centro di confezionamento a <strong>Molinella (BO)</strong>. L'azienda aggrega produzioni ortofrutticole biologiche certificate della pianura bolognese e ferrarese, promuovendo un modello distributivo a filiera corta (Short Food Supply Chain). La logistica di consegna costituisce una leva competitiva critica: trattandosi di ortaggi a foglia e primizie fresche altamente deperibili, la tempestivit&agrave; delle consegne mattutine &egrave; essenziale per preservare gli standard organolettici e nutrizionali.
+                    </p>
+                    <p style="text-align: justify;">
+                        La merce viene confezionata in <strong>cassette modulari standard da 10 kg</strong> (dimensioni 40x30x25 cm), pallettizzate e trasportate a temperatura controllata (+4&deg;C / +8&deg;C) per rispettare i requisiti igienico-sanitari e la catena del fresco.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem;">Rete di Consegna e Clientela Servita</h3>
+                    <p style="margin-bottom: 0.75rem; text-align: justify;">
+                        Il bacino di distribuzione preso in esame comprende <strong>cinque clienti continuativi</strong> situati in comuni limitrofi della pianura emiliana (Citt&agrave; metropolitana di Bologna e Provincia di Ferrara): botteghe biologiche specializzate, cooperative di consumo naturale, mercati rionali e gruppi di acquisto solidale (GAS).
+                    </p>
+                    <div class="callout info">
+                        <strong>Obiettivo dell'Applicativo:</strong> Pianificare il piano di trasporto per soddisfare la domanda complessiva di <strong>140 cassette (1.400 kg)</strong> confrontando un modello centralizzato a singolo mezzo capiente con un modello flessibile a due veicoli compatti in parallelo.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-4" style="margin-top: 1.25rem;">
+                <div class="stat-box highlight">
+                    <div class="stat-label">Sede Deposito</div>
+                    <div class="stat-value" style="font-size: 1.25rem;">Molinella (BO)</div>
+                    <div class="stat-sub">Hub di packaging & spedizione</div>
+                </div>
+                <div class="stat-box highlight">
+                    <div class="stat-label">Clienti Limitrofi</div>
+                    <div class="stat-value">5 Localit&agrave;</div>
+                    <div class="stat-sub">Baricella, Budrio, Min., Med., Arg.</div>
+                </div>
+                <div class="stat-box highlight">
+                    <div class="stat-label">Carico Giornaliero</div>
+                    <div class="stat-value">1.400 kg</div>
+                    <div class="stat-sub">140 cassette standard da 10 kg</div>
+                </div>
+                <div class="stat-box highlight">
+                    <div class="stat-label">Risoluzione Algoritmica</div>
+                    <div class="stat-value" style="font-size: 1.25rem;">Esatta 100%</div>
+                    <div class="stat-sub">Enumerazione completa in Python</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione 2: Dati dell'Istanza e Fonti Cartografiche -->
+        <section id="dati-istanza" class="card">
+            <h2>2. Dati dell'Istanza Territoriale e Fonti Cartografiche</h2>
+            <p class="desc">Parametri numerici stimati per la rete viaria provinciale emiliana (SP5, SP6, SP253, SS16), con link testati, fonti e date di consultazione.</p>
+
+            <h3 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.5rem;">Anagrafica dei Nodi e Domanda di Consegna</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipologia</th>
+                            <th>Localit&agrave; & Denominazione Esercizio</th>
+                            <th>Ruolo / Segmento Cliente</th>
+                            <th>Domanda (Cassette)</th>
+                            <th>Domanda (kg)</th>
+                            <th>Coordinate Geografiche</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>0</strong></td>
+                            <td><span class="badge-depot">Deposito</span></td>
+                            <td><strong>Molinella (BO)</strong> - Hub Centrale AgroBio</td>
+                            <td>Magazzino stoccaggio e packaging</td>
+                            <td>0</td>
+                            <td>0 kg</td>
+                            <td>44.6186&deg; N, 11.6698&deg; E</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td><span class="badge-client">Cliente</span></td>
+                            <td><strong>Baricella (BO)</strong> - Bottega Bio & Tipicit&agrave;</td>
+                            <td>Negozio specializzato a filiera corta</td>
+                            <td>25</td>
+                            <td>250 kg</td>
+                            <td>44.6468&deg; N, 11.5345&deg; E</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><span class="badge-client">Cliente</span></td>
+                            <td><strong>Budrio (BO)</strong> - Coop Consumo & Salute Naturale</td>
+                            <td>Punto vendita cooperativo di prodotti bio</td>
+                            <td>30</td>
+                            <td>300 kg</td>
+                            <td>44.5381&deg; N, 11.5342&deg; E</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td><span class="badge-client">Cliente</span></td>
+                            <td><strong>Minerbio (BO)</strong> - Emporio Agricolo della Bassa</td>
+                            <td>Rivendita ortofrutticola di prossimit&agrave;</td>
+                            <td>20</td>
+                            <td>200 kg</td>
+                            <td>44.6239&deg; N, 11.4806&deg; E</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><span class="badge-client">Cliente</span></td>
+                            <td><strong>Medicina (BO)</strong> - Mercato Biologico Cittadino</td>
+                            <td>Spazio mercatale coperto a Km 0</td>
+                            <td>35</td>
+                            <td>350 kg</td>
+                            <td>44.4839&deg; N, 11.6372&deg; E</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><span class="badge-client">Cliente</span></td>
+                            <td><strong>Argenta (FE)</strong> - Gruppo Solidale Valli & Reno</td>
+                            <td>Gruppo d'Acquisto Solidale (GAS)</td>
+                            <td>30</td>
+                            <td>300 kg</td>
+                            <td>44.6142&deg; N, 11.8360&deg; E</td>
+                        </tr>
+                        <tr style="background-color: #f8fafc; font-weight: 700;">
+                            <td colspan="4">TOTALE DOMANDA GIORNALIERA DISTRIBUITA</td>
+                            <td>140 cassette</td>
+                            <td>1.400 kg</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div>
+                    <h3 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase;">Matrice Distanze Stradali Stimate (km)</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" style="font-size: 0.8rem;">
+                            <thead>
+                                <tr><th>Da \ A</th><th>Molinella</th><th>Baricella</th><th>Budrio</th><th>Minerbio</th><th>Medicina</th><th>Argenta</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Molinella</strong></td><td>0.0</td><td>14.5</td><td>17.5</td><td>17.0</td><td>22.0</td><td>16.0</td></tr>
+                                <tr><td><strong>Baricella</strong></td><td>14.5</td><td>0.0</td><td>12.0</td><td>5.0</td><td>20.5</td><td>30.5</td></tr>
+                                <tr><td><strong>Budrio</strong></td><td>17.5</td><td>12.0</td><td>0.0</td><td>14.0</td><td>12.0</td><td>31.0</td></tr>
+                                <tr><td><strong>Minerbio</strong></td><td>17.0</td><td>5.0</td><td>14.0</td><td>0.0</td><td>23.0</td><td>33.0</td></tr>
+                                <tr><td><strong>Medicina</strong></td><td>22.0</td><td>20.5</td><td>12.0</td><td>23.0</td><td>0.0</td><td>26.0</td></tr>
+                                <tr><td><strong>Argenta</strong></td><td>16.0</td><td>30.5</td><td>31.0</td><td>33.0</td><td>26.0</td><td>0.0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase;">Matrice Tempi di Percorrenza Medi (minuti)</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" style="font-size: 0.8rem;">
+                            <thead>
+                                <tr><th>Da \ A</th><th>Molinella</th><th>Baricella</th><th>Budrio</th><th>Minerbio</th><th>Medicina</th><th>Argenta</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Molinella</strong></td><td>0</td><td>18</td><td>18</td><td>20</td><td>27</td><td>20</td></tr>
+                                <tr><td><strong>Baricella</strong></td><td>18</td><td>0</td><td>15</td><td>8</td><td>25</td><td>28</td></tr>
+                                <tr><td><strong>Budrio</strong></td><td>18</td><td>15</td><td>0</td><td>16</td><td>15</td><td>28</td></tr>
+                                <tr><td><strong>Minerbio</strong></td><td>20</td><td>8</td><td>16</td><td>0</td><td>25</td><td>35</td></tr>
+                                <tr><td><strong>Medicina</strong></td><td>27</td><td>25</td><td>15</td><td>25</td><td>0</td><td>30</td></tr>
+                                <tr><td><strong>Argenta</strong></td><td>20</td><td>28</td><td>28</td><td>35</td><td>30</td><td>0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout info" style="margin-top: 1rem;">
+                <strong>Chiarimento Tecnico su Portata Utile e Massa Veicoli (Patente B, art. 54 e 116 CdS):</strong><br>
+                <ul>
+                    <li><strong>Scenario 1 (Veicolo "35q"):</strong> La sigla "35q" indica la <em>Massa Complessiva a Pieno Carico (MCPC / Peso Totale a Terra = 3.500 kg)</em>, limite massimo omologato per la guida con patente di categoria B (artt. 54 e 116 CdS). Con una tara stimata per veicolo commerciale con allestimento isotermico/frigorifero pari a circa 2.000 kg (inclusi furgonatura coibentata, gruppo frigo e conducente a bordo), la <strong>portata utile netta omologata</strong> risulta pari esattamente a <strong>1.500 kg</strong>, perfettamente coincidente con la capacit&agrave; modellata di <strong>$C_1 = 150$ cassette</strong> standard da 10 kg ciascuna. Il carico complessivo trasportato di <strong>140 cassette (1.400 kg)</strong> &egrave; dunque pienamente compatibile e a norma di legge, con un tasso di saturazione del <strong>93,33%</strong> e un margine prudenziale residuo di 10 cassette (100 kg) a prevenzione di qualsiasi sovraccarico.</li>
+                    <li><strong>Scenario 2 (Due Veicoli Compatti):</strong> Ciascun veicolo compatto (es. furgonetta isotermica tipo Dobl&ograve; Cargo Maxi o similare) presenta una MCPC di 2.300 kg, tara allestita di 1.450 kg e una <strong>portata utile netta di 850 kg</strong> (capacit&agrave; modellata di <strong>$C_2 = 85$ cassette</strong> da 10 kg). I carichi trasportati (V1 = 75 cassette = 750 kg, saturazione dell'88,24%; V2 = 65 cassette = 650 kg, saturazione del 76,47%) sono entrambi perfettamente compatibili con la portata utile e non determinano alcun sovraccarico.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase;">Dettaglio Tratta per Tratta, Punti Esatti e Link ai Percorsi Consultati</h3>
+                <div class="table-responsive">
+                    <table class="data-table" style="font-size: 0.8rem;">
+                        <thead>
+                            <tr>
+                                <th>Tratta</th>
+                                <th>Punto di Partenza Esatto</th>
+                                <th>Punto di Arrivo Esatto</th>
+                                <th>Distanza / Tempo</th>
+                                <th>Viabilit&agrave; Principale</th>
+                                <th>Fonte Cartografica</th>
+                                <th>Link Diretto al Percorso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Molinella ⇄ Baricella</strong></td><td>Molinella (Piazza A. Martoni)</td><td>Baricella (Piazza Carducci)</td><td>14.5 km / 18 min</td><td>SP5 (Via Baricella)</td><td>Rome2rio / PercorsoKm</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carducci,+Baricella,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carducci,+Baricella,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Molinella ⇄ Budrio</strong></td><td>Molinella (Piazza A. Martoni)</td><td>Budrio (Piazza Filopanti)</td><td>17.5 km / 18 min</td><td>SP6 (Zenzalino) / SP253</td><td>Rome2rio / DistanzeChilometriche</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Molinella ⇄ Minerbio</strong></td><td>Molinella (Piazza A. Martoni)</td><td>Minerbio (Piazza Dalla Chiesa)</td><td>17.0 km / 20 min</td><td>SP5 / SP20</td><td>Rome2rio / PercorsoKm</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Molinella ⇄ Medicina</strong></td><td>Molinella (Piazza A. Martoni)</td><td>Medicina (Piazza Garibaldi)</td><td>22.0 km / 27 min</td><td>SP253 / SP19 (San Vitale)</td><td>Rome2rio / DistanzeChilometriche</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Molinella ⇄ Argenta</strong></td><td>Molinella (Piazza A. Martoni)</td><td>Argenta (Piazza Garibaldi)</td><td>16.0 km / 20 min</td><td>SP10 / SS16 (Adriatica)</td><td>PercorsoKm / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Baricella ⇄ Budrio</strong></td><td>Baricella (Piazza Carducci)</td><td>Budrio (Piazza Filopanti)</td><td>12.0 km / 15 min</td><td>SP5 / SP6</td><td>Tuttitalia / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Baricella ⇄ Minerbio</strong></td><td>Baricella (Piazza Carducci)</td><td>Minerbio (Piazza Dalla Chiesa)</td><td>5.0 km / 8 min</td><td>SP5 (diretto)</td><td>Rome2rio / PercorsoKm</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Baricella ⇄ Medicina</strong></td><td>Baricella (Piazza Carducci)</td><td>Medicina (Piazza Garibaldi)</td><td>20.5 km / 25 min</td><td>SP5 / SP253</td><td>Tuttitalia / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Baricella ⇄ Argenta</strong></td><td>Baricella (Piazza Carducci)</td><td>Argenta (Piazza Garibaldi)</td><td>30.5 km / 28 min</td><td>SP5 / SP10 (via Molinella)</td><td>IndicazioniStradali / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Budrio ⇄ Minerbio</strong></td><td>Budrio (Piazza Filopanti)</td><td>Minerbio (Piazza Dalla Chiesa)</td><td>14.0 km / 16 min</td><td>SP20 / SP5</td><td>ViaMichelin / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Budrio ⇄ Medicina</strong></td><td>Budrio (Piazza Filopanti)</td><td>Medicina (Piazza Garibaldi)</td><td>12.0 km / 15 min</td><td>SP253 (San Vitale)</td><td>Rome2rio / DistanzeChilometriche</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Budrio ⇄ Argenta</strong></td><td>Budrio (Piazza Filopanti)</td><td>Argenta (Piazza Garibaldi)</td><td>31.0 km / 28 min</td><td>SP6 / SP10 (via Molinella)</td><td>PercorsoMigliore / Rome2rio</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Minerbio ⇄ Medicina</strong></td><td>Minerbio (Piazza Dalla Chiesa)</td><td>Medicina (Piazza Garibaldi)</td><td>23.0 km / 25 min</td><td>SP5 / SP253</td><td>Rome2rio / PercorsoMigliore</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Minerbio ⇄ Argenta</strong></td><td>Minerbio (Piazza Dalla Chiesa)</td><td>Argenta (Piazza Garibaldi)</td><td>33.0 km / 35 min</td><td>SP5 / SP10 / SS16</td><td>Rome2rio / PercorsoKm</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving</a></td></tr>
+                            <tr><td><strong>Medicina ⇄ Argenta</strong></td><td>Medicina (Piazza Garibaldi)</td><td>Argenta (Piazza Garibaldi)</td><td>26.0 km / 30 min</td><td>SP253 / SP10 / SS16</td><td>ViaMichelin / DistanzeChilometriche</td><td><a href="https://www.google.com/maps/dir/?api=1&origin=Piazza+Garibaldi,+Medicina,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-family: monospace; font-size: 0.72rem; word-break: break-all;">https://www.google.com/maps/dir/?api=1&origin=Piazza+Garibaldi,+Medicina,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">
+                    <em>*Nota metodologica: Sono presenti 15 link Maps testati; distanze e tempi sono stime cartografiche da verificare sul campo per eventuali limitazioni di transito autocarri o cantieri stradali. L'esito positivo del test di apertura dei link (risposta HTTP 200) attesta la validità dell'indirizzo e la raggiungibilità del servizio online, ma non certifica da solo la correttezza della distanza o del percorso effettivo.</em>
+                </div>
+            </div>
+
+            <div class="callout warning" style="margin-top: 1rem;">
+                <strong>Quadro delle Fonti e Riferimenti Adottati (Rilevazione: 29 Ottobre 2026):</strong><br>
+                <ul style="margin-left: 1.5rem; margin-top: 0.35rem;">
+                    <li><strong>Servizi Cartografici Online di Pubblico Accesso:</strong> Rome2rio (<a href="https://www.rome2rio.com/" target="_blank">rome2rio.com</a>), PercorsoKm (<a href="https://www.percorsokm.it/" target="_blank">percorsokm.it</a>), OpenStreetMap (<a href="https://www.openstreetmap.org/" target="_blank">openstreetmap.org</a>) e DistanzeChilometriche (<a href="https://www.distanzechilometriche.net/" target="_blank">distanzechilometriche.net</a>) per la stima delle tratte stradali interurbane della Bassa bolognese/ferrarese;</li>
+                    <li><strong>Metodologia Costi Chilometrici ACI (Ipotesi di Stima):</strong> <a href="https://www.aci.it/i-servizi/servizi-online/costi-chilometrici.html" target="_blank">aci.it</a> (stima parametrica prudenziale di 0,35 €/km per furgone commerciale N1 diesel Euro 6D basata sui costi di gasolio, pneumatici e manutenzione ACI 2024–2025);</li>
+                    <li><strong>CCNL Logistica, Trasporto Merci e Spedizione (Ipotesi Retributiva):</strong> Archivio Contratti CNEL (<a href="https://www.cnel.it/Archivio-Contratti" target="_blank">cnel.it</a>) (stima del costo orario aziendale di 20,00 €/ora per autista Livello 3S/4, comprensivo di stipendio lordo, ratei 13ª/14ª, contributi INPS, premio INAIL e quota TFR);</li>
+                    <li><strong>Canoni Fissi Flotta:</strong> Ipotesi di mercato per locazione commerciale a medio/lungo termine (70,00 €/giorno per furgone 35q MCPC e 45,00 €/giorno a veicolo per furgonetta compatta).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sezione 3: Visualizzazione Mappa e Percorsi Ottimi -->
+        <section id="visualizzazione-percorsi" class="card">
+            <h2>3. Mappa Topologica Interattiva e Percorsi Ottimi Calcolati</h2>
+            <p class="desc">Rappresentazione schematica vettoriale (SVG) dei nodi logistici e degli itinerari ottimi individuati dal solutore Python ad enumerazione completa.</p>
+
+            <div class="controls-bar">
+                <div>
+                    <span style="font-size: 0.88rem; font-weight: 600; margin-right: 0.5rem;">Visualizzazione Itinerario:</span>
+                    <div class="btn-group">
+                        <button class="btn-tab active" data-view="s1">Scenario 1 (1 Veicolo 35q)</button>
+                        <button class="btn-tab" data-view="s2">Scenario 2 (2 Veicoli Compatti)</button>
+                        <button class="btn-tab" data-view="both">Entrambi a Confronto</button>
+                    </div>
+                </div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">
+                    <em>*Grafica topologica basata su coordinate reali (proiezione piana locale).</em>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="map-container">
+                    <svg id="route-map"></svg>
+                </div>
+                <div id="route-details-panel">
+                    <!-- Popolato dinamicamente da app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione 4: Confronto Economico e Sensitività -->
+        <section id="confronto-economico" class="card">
+            <h2>4. Modello di Costo, Confronto Economico e Analisi di Sensitivit&agrave;</h2>
+            <p class="desc">Analisi delle voci di spesa (costi fissi, costi chilometrici e lavoro autisti) con calcolatore interattivo in tempo reale e curva di Break-Even.</p>
+
+            <div class="grid-2">
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem;">Parametri Economici Interattivi (Muovi i cursori):</h3>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <span>Costo Chilometrico Variabile (c<sub>km</sub>):</span>
+                                <span id="val-ckm" style="color: var(--primary);">0.35 €/km</span>
+                            </div>
+                            <input type="range" id="slider-ckm" min="0.15" max="1.20" step="0.05" value="0.35">
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Include gasolio/HVO, pneumatici e usura da tabelle ACI.</div>
+                        </div>
+
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <span>Costo Orario Lordo Autista (c<sub>h</sub>):</span>
+                                <span id="val-ch" style="color: var(--primary);">20.00 €/h</span>
+                            </div>
+                            <input type="range" id="slider-ch" min="12.0" max="35.0" step="1.0" value="20.0">
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">CCNL Logistica e Merci (comprensivo di oneri INPS, INAIL, ratei e TFR).</div>
+                        </div>
+
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <span>Canone Fisso Giornaliero Veicolo 35q (F<sub>1</sub>):</span>
+                                <span id="val-f1" style="color: var(--primary);">70.0 €/giorno</span>
+                            </div>
+                            <input type="range" id="slider-f1" min="40.0" max="120.0" step="5.0" value="70.0">
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Locazione/ammortamento furgone coibentato 35 quintali.</div>
+                        </div>
+
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <span>Canone Fisso Singolo Veicolo Compatto (F<sub>2</sub>):</span>
+                                <span id="val-f2" style="color: var(--primary);">45.0 €/giorno</span>
+                            </div>
+                            <input type="range" id="slider-f2" min="20.0" max="70.0" step="2.5" value="45.0">
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Locazione/ammortamento singolo mezzo compatto (totale 2 mezzi = 2 &times; F<sub>2</sub>).</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted); text-transform: uppercase;">Composizione Spesa Giornaliera:</h4>
+                        <div id="cost-bars-container">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem;">Sintesi dei Costi Ricalcolati:</h3>
+                    
+                    <div class="grid-2" style="gap: 0.75rem;">
+                        <div class="stat-box s1-accent">
+                            <div class="stat-label">Scenario 1 (1 Mezzo 35q)</div>
+                            <div class="stat-value" id="cost-s1-tot">156.29 €</div>
+                            <div class="stat-sub" style="margin-top: 0.35rem; font-size: 0.78rem;">
+                                Fisso: <span id="cost-s1-fix">70.00 €</span><br>
+                                Km: <span id="cost-s1-km">30.62 €</span><br>
+                                Lavoro: <span id="cost-s1-labor">55.67 €</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-box s2-accent">
+                            <div class="stat-label">Scenario 2 (2 Mezzi Compatti)</div>
+                            <div class="stat-value" id="cost-s2-tot">195.92 €</div>
+                            <div class="stat-sub" style="margin-top: 0.35rem; font-size: 0.78rem;">
+                                Fisso (2x): <span id="cost-s2-fix">90.00 €</span><br>
+                                Km: <span id="cost-s2-km">40.25 €</span><br>
+                                Lavoro: <span id="cost-s2-labor">65.67 €</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cost-delta-badge" class="callout success" style="margin-top: 0.75rem;">
+                        <!-- Popolato dinamicamente -->
+                    </div>
+
+                    <div style="margin-top: 1rem;">
+                        <h4 style="font-size: 0.88rem; color: var(--primary-dark); margin-bottom: 0.35rem;">Curva di Sensitivit&agrave; al Costo Chilometrico (€/km):</h4>
+                        <div class="chart-box">
+                            <canvas id="sensitivity-canvas" width="500" height="300" style="width: 100%; height: 100%;"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="callout info" style="margin-top: 0.75rem; font-size: 0.82rem;">
+                        <strong>Punto di Pareggio (Break-Even) sui Mezzi Compatti:</strong><br>
+                        Con i parametri chilometrici e orari correnti, lo Scenario 2 eguaglia il costo dello Scenario 1 se il canone del furgone compatto scende a <strong id="dynamic-f2-be">25.19 €/giorno</strong> (totale 50.38 € per 2 veicoli).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione 5: Metodologia Matematica, Vincoli e Trade-Off -->
+        <section id="modello-metodologia" class="card">
+            <h2>5. Formulazione Matematica, Rispetto dei Vincoli e Trade-Off Operativo</h2>
+            <p class="desc">Dimostrazione teorica del rispetto dei requisiti prescritti dalla traccia Pegaso PW 23 e analisi comparativa multicriterio.</p>
+
+            <div class="grid-2">
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.5rem;">Formulazione su Grafo Pesato</h3>
+                    <p style="text-align: justify; margin-bottom: 0.75rem;">
+                        Il sistema &egrave; modellato come un grafo completo pesato orientato/non orientato $G = (V, E)$, dove $V = \{0, 1, 2, 3, 4, 5\}$ &egrave; l'insieme dei vertici ($0$ &egrave; il deposito di Molinella, $V \setminus \{0\}$ sono i cinque clienti) ed $E$ &egrave; l'insieme degli archi che connettono le coppie di nodi, associati a una matrice delle distanze $D = (d_{ij})$ e a una matrice dei tempi $T = (t_{ij})$.
+                    </p>
+                    <ul style="margin-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                        <li><strong>Scenario 1 (TSP):</strong> Si ricerca il ciclo hamiltoniano semplice di costo minimo che visita tutti i vertici di $V$ esattamente una volta tornando in $0$. La capacit&agrave; $C_1 = 150 \ge \sum d_i = 140$ garantisce la fattibilit&agrave; con un solo mezzo (tasso di saturazione del 93,33% della portata utile omologata di 1.500 kg).</li>
+                        <li><strong>Scenario 2 (CVRP):</strong> Si partiziona l'insieme dei clienti in due cluster disgiunti $S_1, S_2$ tali che $\sum_{i \in S_1} d_i \le C_2$ e $\sum_{j \in S_2} d_j \le C_2$. Poich&eacute; $C_2 = 85 < 140$, <em>nessun singolo mezzo pu&ograve; servire tutti i clienti</em>, rendendo strettamente obbligatorio l'utilizzo simultaneo di entrambi i veicoli.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.5rem;">Trade-Off tra Efficienza Economica e Livello di Servizio</h3>
+                    <p style="text-align: justify; margin-bottom: 0.75rem;">
+                        Il confronto evidenzia un classico dilemma logistico-gestionale:
+                    </p>
+                    <div class="stat-box" style="margin-bottom: 0.75rem;">
+                        <strong style="color: #2563eb;">Vantaggio dello Scenario 1:</strong> Risparmio monetario puro pari a <strong>39.63 €/giorno</strong> (circa 990,75 €/mese su 25 giorni lavorativi), grazie alla minore percorrenza chilometrica (87.5 km vs 115.0 km) e a un solo costo fisso di veicolo.
+                    </div>
+                    <div class="stat-box">
+                        <strong style="color: #d97706;">Vantaggio Temporale dello Scenario 2:</strong> Tempestivit&agrave; e lead-time ridotto nel comparto del fresco. Grazie all'instradamento parallelo dei due furgoni compatti, il tempo massimo di completamento (<em>makespan</em>) scende a <strong>101 minuti (1h 41m)</strong> contro i <strong>167 minuti (2h 47m)</strong> dello Scenario 1 (risparmio netto di <strong>66 minuti</strong>, pari al <strong>-39,5%</strong>). Ipotizzando convenzionalmente una partenza dal deposito di Molinella alle <strong>ore 07:30</strong>, l'ultimo rientro avviene alle <strong>ore 09:11</strong>, mentre nello Scenario 1 si protrarrebbe fino alle <strong>ore 10:17</strong>. <em>Tale stima costituisce un confronto operativo condizionato agli orari commerciali dei singoli clienti: per gli esercizi che aprono alle 09:00, un completamento alle 09:11 non garantisce una consegna antecedente all'apertura, ma riduce fortemente il ritardo rispetto allo Scenario 1. La conformità commerciale dipende dunque dall'orario di partenza adottato dall'impresa e dalle specifiche finestre orarie concordate con ciascun punto vendita.</em>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout warning" style="margin-top: 1.25rem;">
+                <strong>Ipotesi Semplificative e Limiti del Modello di Enumerazione Completa:</strong><br>
+                <ol style="margin-left: 1.5rem; margin-top: 0.35rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                    <li><strong>Complessit&agrave; Computazionale:</strong> L'enumerazione esaustiva ha complessit&agrave; fattoriale $O(n!)$ per il TSP e combinatoria per il VRP. Pur garantendo l'ottimo globale assoluto per $n=5$ clienti in pochi millisecondi (120 permutazioni), risulterebbe intrattabile per istanze reali con oltre 12-15 clienti (richiedendo algoritmi branch-and-cut o metaeuristiche avanzate come Algoritmi Genetici o Ricerca Tabu).</li>
+                    <li><strong>Staticit&agrave; della Viabilit&agrave;:</strong> Le velocit&agrave; e i tempi di percorrenza sono considerati deterministici e costanti, trascurando la congestione dinamica da traffico nelle ore di punta.</li>
+                    <li><strong>Modello Monoprodotto:</strong> Le merci sono aggregate in unit&agrave; di carico omogenee (cassette da 10 kg), senza vincoli di scomparti a temperature differenziate (es. surgelati vs fresco) o finestre temporali stringenti per cliente (Time Windows).</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Sezione 6: Istruzioni di Esecuzione e Repository -->
+        <section id="istruzioni-codice" class="card">
+            <h2>6. Organizzazione dei File e Istruzioni per l'Esecuzione Locale</h2>
+            <p class="desc">Guida per consultare la dashboard, i dati e lo script di ottimizzazione.</p>
+
+            <div class="grid-2">
+                <div>
+                    <h3 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem;">Comandi Terminale per Esecuzione Script Python:</h3>
+                    <pre class="code-block"><code># 1. Posizionarsi nella cartella di progetto
+cd /path/to/pw23-logistica-agroalimentare
+
+# 2. Eseguire l'ottimizzatore a enumerazione completa
+python3 ottimizzazione_percorsi.py
+
+# Lo script verifica i vincoli, genera i percorsi ottimi,
+# stampa il report dettagliato a terminale ed esporta:
+# -> data/risultati_ottimizzazione.json</code></pre>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <em>Nota: Lo script richiede esclusivamente l'interprete Python 3 standard (nessuna libreria di terze parti richiesta: zero dipendenze pip).</em>
+                    </p>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem;">Apertura Locale della Dashboard HTML:</h3>
+                    <p style="font-size: 0.88rem; margin-bottom: 0.5rem;">
+                        La presente pagina HTML &egrave; completamente autonoma ed eseguibile localmente su qualsiasi browser moderno (Chrome, Safari, Firefox, Edge) tramite doppio clic sul file o via terminale:
+                    </p>
+                    <pre class="code-block"><code># Apertura diretta da terminale macOS
+open index.html</code></pre>
+                    <div class="callout info" style="margin-top: 0.5rem; font-size: 0.82rem;">
+                        <strong>Repository GitHub:</strong><br>
+                        Repository pubblica: <a href="REPOSITORY_URL_DA_AGGIORNARE" target="_blank" rel="noopener noreferrer">link GitHub da aggiornare dopo la creazione</a>. Questa copia pubblica contiene il codice, la dashboard e i dati necessari all'esecuzione; il rapporto personale e gli allegati sono esclusi.
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase;">Mappa dei File del Progetto</h3>
+                <div class="table-responsive">
+                    <table class="data-table" style="font-size: 0.85rem;">
+                        <thead>
+                            <tr><th>File / Cartella</th><th>Tipologia</th><th>Descrizione e Scopo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>ottimizzazione_percorsi.py</code></td><td>Codice Python</td><td>Script principale con algoritmi di enumerazione completa per TSP e VRP, calcolo economico e sensitivit&agrave;.</td></tr>
+                            <tr><td><code>data/istanza_logistica.json</code></td><td>File Dati JSON</td><td>Dataset strutturato completo di nodi, coordinate, matrici distanze/tempi, capacit&agrave; e fonti.</td></tr>
+                            <tr><td><code>data/matrice_distanze.csv</code></td><td>File Dati CSV</td><td>Matrice chilometrica tabellare esportata per riuso e interoperabilit&agrave;.</td></tr>
+                            <tr><td><code>data/matrice_tempi.csv</code></td><td>File Dati CSV</td><td>Matrice dei tempi di percorrenza tabellare esportata.</td></tr>
+                            <tr><td><code>data/risultati_ottimizzazione.json</code></td><td>File Risultati JSON</td><td>Output analitico generato dall'algoritmo con metriche operative ed economiche.</td></tr>
+                            <tr><td><code>index.html</code></td><td>Front-End HTML5</td><td>Dashboard web responsive per la visualizzazione interattiva dei percorsi e dei grafici.</td></tr>
+                            <tr><td><code>styles.css</code></td><td>Foglio di Stile CSS3</td><td>Stili moderni ed eleganti, palette agroalimentare ecologica, responsive design.</td></tr>
+                            <tr><td><code>app.js</code></td><td>Script JavaScript</td><td>Motore interattivo per la renderizzazione SVG del grafo e il ricalcolo in tempo reale dei costi.</td></tr>
+                                                        <tr><td><code>README.md</code></td><td>Documentazione</td><td>Guida introduttiva al progetto, architettura del software e note di rilascio.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <strong>Universit&agrave; Telematica Pegaso &bull; Corso di Laurea in Informatica per le Aziende Digitali (L-31)</strong><br>
+                Project Work PW 23: &ldquo;Sviluppo di un codice Python per la pianificazione e il confronto economico dei percorsi di consegna di un'impresa agroalimentare&rdquo;
+            </div>
+            <div>
+                Deposito: Molinella (BO) &bull; Impresa: AgroBio Valli Bolognesi S.r.l.<br>
+                Sessione Accademica: Ordinaria Primaverile, Aprile - Maggio A.A. 2026/2027.
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

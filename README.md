@@ -16,7 +16,7 @@ Il presente Project Work affronta un problema concreto di logistica distributiva
 
 è stato sviluppato un applicativo software in linguaggio **Python** che individua la soluzione ottima globale tramite un approccio deterministico ad **enumerazione completa (brute-force esatto)**, escludendo l'uso di euristiche approssimate o solutori commerciali chiusi.
 
-L'istanza è personalizzata sul territorio reale della studentessa:
+L'istanza è basata su un caso territoriale didattico:
 - **Sede Deposito Centrale:** Molinella (BO)
 - **Impresa simulata:** *AgroBio Valli Bolognesi S.r.l.* (distribuzione di ortofrutta biologica a km 0 in cassette da 10 kg a temperatura controllata);
 - **Clienti serviti:** 5 esercizi commerciali e gruppi d'acquisto in comuni limitrofi reali della pianura bolognese/ferrarese:
@@ -144,7 +144,7 @@ Se si desidera rendere pubblico il progetto su GitHub:
    git add .
    git commit -m "Project Work Pegaso PW 23 - logistica agroalimentare"
    git branch -M main
-   git remote add origin URL della repository GitHub pubblicata
+   git remote add origin https://github.com/RNicole03/pw23-logistica-agroalimentare.git
    git push -u origin main
    ```
 3. Abilitare **GitHub Pages** (dalle impostazioni della repository, sezione *Pages*, selezionare branch `main` e root `/`) per visualizzare la pagina online all'indirizzo:

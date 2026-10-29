@@ -1,0 +1,456 @@
+{
+  "progetto": {
+    "titolo_traccia": "PW 23. Sviluppo di un codice Python per la pianificazione e il confronto economico dei percorsi di consegna di un'impresa agroalimentare",
+    "corso_di_laurea": "Informatica per le Aziende Digitali (L-31)",
+    "universita": "Università Telematica Pegaso",
+    "anno_accademico": "2026/2027",
+    "dichiarazione_dati": {
+      "dati_territoriali_e_stime": "Comune di residenza della studentessa (Molinella BO), i 5 comuni limitrofi reali (Baricella, Budrio, Minerbio, Medicina, Argenta); 15 link Maps testati; distanze e tempi sono stime cartografiche da verificare sul campo desunte da servizi online.",
+      "dati_simulati_ipotesi": "La ragione sociale dell'impresa (AgroBio Valli Bolognesi S.r.l.), le denominazioni commerciali dei negozi clienti, le quantità di cassette richieste e la capacità nominale dei veicoli sono ipotesi di progetto simulate per soddisfare i requisiti didattici della traccia.",
+      "costi_economici_natura": "Stime parametriche ragionate costruite sulla metodologia delle Tabelle ACI e del CCNL Logistica e Trasporti, da intendersi come ipotesi operative e non come tariffe contrattuali vincolanti."
+    },
+    "impresa": {
+      "ragione_sociale": "AgroBio Valli Bolognesi S.r.l. (Impresa Fittizia Simulata)",
+      "tipologia": "Impresa agroalimentare di produzione e distribuzione a filiera corta",
+      "sede_legale_e_deposito": "Molinella (BO) - Hub di confezionamento",
+      "prodotti": "Cassette di ortofrutta biologica mista di stagione",
+      "unita_di_carico": "Cassetta standard 10 kg (40x30x25 cm)",
+      "natura_merce": "Deperibile, trasporto a temperatura controllata (+4°C / +8°C)"
+    }
+  },
+  "nodi": [
+    {
+      "id": 0,
+      "tipo": "deposito",
+      "natura_localita": "Reale",
+      "nome": "Molinella (BO)",
+      "punto_esatto": "Piazza Anselmo Martoni (Sede Municipale / Centro Urbano)",
+      "ruolo": "Centro di stoccaggio e confezionamento aziendale",
+      "domanda_cassette": 0,
+      "domanda_kg": 0,
+      "lat": 44.6186,
+      "lon": 11.6698
+    },
+    {
+      "id": 1,
+      "tipo": "cliente",
+      "natura_localita": "Reale (Esercizio Fittizio)",
+      "nome": "Baricella (BO)",
+      "punto_esatto": "Piazza Carducci / Via Roma (Centro Urbano)",
+      "ruolo": "Bottega Bio & Tipicità Emiliane (Cliente simulato)",
+      "domanda_cassette": 25,
+      "domanda_kg": 250,
+      "lat": 44.6468,
+      "lon": 11.5345
+    },
+    {
+      "id": 2,
+      "tipo": "cliente",
+      "natura_localita": "Reale (Esercizio Fittizio)",
+      "nome": "Budrio (BO)",
+      "punto_esatto": "Piazza Filopanti (Sede Municipale / Centro Urbano)",
+      "ruolo": "Coop Consumo e Salute Naturale (Cliente simulato)",
+      "domanda_cassette": 30,
+      "domanda_kg": 300,
+      "lat": 44.5381,
+      "lon": 11.5342
+    },
+    {
+      "id": 3,
+      "tipo": "cliente",
+      "natura_localita": "Reale (Esercizio Fittizio)",
+      "nome": "Minerbio (BO)",
+      "punto_esatto": "Piazza Carlo Alberto Dalla Chiesa / Via Garibaldi (Centro Urbano)",
+      "ruolo": "Emporio Agricolo della Bassa (Cliente simulato)",
+      "domanda_cassette": 20,
+      "domanda_kg": 200,
+      "lat": 44.6239,
+      "lon": 11.4806
+    },
+    {
+      "id": 4,
+      "tipo": "cliente",
+      "natura_localita": "Reale (Esercizio Fittizio)",
+      "nome": "Medicina (BO)",
+      "punto_esatto": "Piazza Garibaldi (Centro Storico / Area Mercatale)",
+      "ruolo": "Mercato Biologico Cittadino (Cliente simulato)",
+      "domanda_cassette": 35,
+      "domanda_kg": 350,
+      "lat": 44.4839,
+      "lon": 11.6372
+    },
+    {
+      "id": 5,
+      "tipo": "cliente",
+      "natura_localita": "Reale (Esercizio Fittizio)",
+      "nome": "Argenta (FE)",
+      "punto_esatto": "Piazza Garibaldi (Sede Municipale / Centro Urbano)",
+      "ruolo": "Gruppo Solidale Valli & Reno (Cliente simulato)",
+      "domanda_cassette": 30,
+      "domanda_kg": 300,
+      "lat": 44.6142,
+      "lon": 11.836
+    }
+  ],
+  "chiarimento_veicoli_e_portata": {
+    "scenario_1": {
+      "denominazione": "Furgone commerciale 35q isolato con gruppo frigorifero (Patente B)",
+      "significato_35q": "Massa Complessiva a Pieno Carico (MCPC / Peso Totale a Terra = 3.500 kg, limite massimo di legge per guida con Patente B, art. 54 e 116 CdS).",
+      "tara_veicolo_kg": 2000,
+      "portata_utile_netta_omologata_kg": 1500,
+      "capacita_massima_nominale_cassette": 150,
+      "carico_effettivo_trasportato_kg": 1400,
+      "carico_effettivo_trasportato_cassette": 140,
+      "verifica_compatibilita": "Perfetta coincidenza e compatibilità al 100%: 150 cassette da 10 kg corrispondono esattamente alla portata utile netta di 1.500 kg (MCPC 3.500 kg - tara 2.000 kg). Il carico trasportato di 140 cassette (1.400 kg) satura il 93,33% della portata utile, a norma di legge e senza sovraccarico.",
+      "costo_fisso_giornaliero_euro": 70.0
+    },
+    "scenario_2": {
+      "denominazione": "Due furgonette compatte identiche isotermiche (es. Fiat Doblò Cargo Maxi / Ford Transit Connect)",
+      "massa_complessiva_pieno_carico_kg": 2300,
+      "tara_veicolo_kg": 1450,
+      "portata_utile_netta_omologata_veicolo_kg": 850,
+      "capacita_massima_nominale_cassette_veicolo": 85,
+      "carico_v1_effettivo_kg": 750,
+      "carico_v1_cassette": 75,
+      "carico_v2_effettivo_kg": 650,
+      "carico_v2_cassette": 65,
+      "verifica_compatibilita": "Perfetta coincidenza e compatibilità al 100%: 85 cassette da 10 kg corrispondono esattamente a 850 kg di portata utile netta. V1 trasporta 75 cassette (750 kg <= 850 kg, saturazione 88,24%); V2 trasporta 65 cassette (650 kg <= 850 kg, saturazione 76,47%). Entrambi i mezzi viaggiano a norma di legge.",
+      "costo_fisso_giornaliero_euro_veicolo": 45.0,
+      "costo_fisso_giornaliero_totale_euro": 90.0
+    }
+  },
+  "flotta": {
+    "scenario_1": {
+      "descrizione": "Unico veicolo 35q MCPC (portata utile netta 1.500 kg)",
+      "numero_veicoli": 1,
+      "capacita_cassette": 150,
+      "capacita_kg": 1500,
+      "costo_fisso_giornaliero_euro": 70.0
+    },
+    "scenario_2": {
+      "descrizione": "Due veicoli compatti identici (portata utile netta 850 kg ciascuno)",
+      "numero_veicoli": 2,
+      "capacita_cassette_veicolo": 85,
+      "capacita_kg_veicolo": 850,
+      "costo_fisso_giornaliero_euro_veicolo": 45.0,
+      "costo_fisso_giornaliero_totale_euro": 90.0
+    }
+  },
+  "parametri_economici_base": {
+    "costo_carburante_manutenzione_km_euro": 0.35,
+    "costo_orario_autista_euro": 20.0,
+    "tempo_scarico_per_cliente_minuti": 12.0
+  },
+  "matrice_distanze_km": [
+    [
+      0.0,
+      14.5,
+      17.5,
+      17.0,
+      22.0,
+      16.0
+    ],
+    [
+      14.5,
+      0.0,
+      12.0,
+      5.0,
+      20.5,
+      30.5
+    ],
+    [
+      17.5,
+      12.0,
+      0.0,
+      14.0,
+      12.0,
+      31.0
+    ],
+    [
+      17.0,
+      5.0,
+      14.0,
+      0.0,
+      23.0,
+      33.0
+    ],
+    [
+      22.0,
+      20.5,
+      12.0,
+      23.0,
+      0.0,
+      26.0
+    ],
+    [
+      16.0,
+      30.5,
+      31.0,
+      33.0,
+      26.0,
+      0.0
+    ]
+  ],
+  "matrice_tempi_min": [
+    [
+      0.0,
+      18.0,
+      18.0,
+      20.0,
+      27.0,
+      20.0
+    ],
+    [
+      18.0,
+      0.0,
+      15.0,
+      8.0,
+      25.0,
+      28.0
+    ],
+    [
+      18.0,
+      15.0,
+      0.0,
+      16.0,
+      15.0,
+      28.0
+    ],
+    [
+      20.0,
+      8.0,
+      16.0,
+      0.0,
+      25.0,
+      35.0
+    ],
+    [
+      27.0,
+      25.0,
+      15.0,
+      25.0,
+      0.0,
+      30.0
+    ],
+    [
+      20.0,
+      28.0,
+      28.0,
+      35.0,
+      30.0,
+      0.0
+    ]
+  ],
+  "dettaglio_tratte_cartografiche": [
+    {
+      "tratta": "Molinella ⇄ Baricella",
+      "da_id": 0,
+      "a_id": 1,
+      "da_punto": "Molinella (BO) - Piazza Anselmo Martoni",
+      "a_punto": "Baricella (BO) - Piazza Carducci",
+      "distanza_km": 14.5,
+      "tempo_min": 18,
+      "viabilita": "SP5 (Via Baricella)",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / PercorsoKm",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carducci,+Baricella,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Molinella ⇄ Budrio",
+      "da_id": 0,
+      "a_id": 2,
+      "da_punto": "Molinella (BO) - Piazza Anselmo Martoni",
+      "a_punto": "Budrio (BO) - Piazza Filopanti",
+      "distanza_km": 17.5,
+      "tempo_min": 18,
+      "viabilita": "SP6 (Zenzalino) / SP253",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / DistanzeChilometriche.net",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Molinella ⇄ Minerbio",
+      "da_id": 0,
+      "a_id": 3,
+      "da_punto": "Molinella (BO) - Piazza Anselmo Martoni",
+      "a_punto": "Minerbio (BO) - Piazza C.A. Dalla Chiesa",
+      "distanza_km": 17.0,
+      "tempo_min": 20,
+      "viabilita": "SP5 / SP20",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / PercorsoKm",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Molinella ⇄ Medicina",
+      "da_id": 0,
+      "a_id": 4,
+      "da_punto": "Molinella (BO) - Piazza Anselmo Martoni",
+      "a_punto": "Medicina (BO) - Piazza Garibaldi",
+      "distanza_km": 22.0,
+      "tempo_min": 27,
+      "viabilita": "SP253 / SP19 (San Vitale)",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / DistanzeChilometriche.net",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Molinella ⇄ Argenta",
+      "da_id": 0,
+      "a_id": 5,
+      "da_punto": "Molinella (BO) - Piazza Anselmo Martoni",
+      "a_punto": "Argenta (FE) - Piazza Garibaldi",
+      "distanza_km": 16.0,
+      "tempo_min": 20,
+      "viabilita": "SP10 / SS16 (Adriatica)",
+      "fonte_servizio": "Servizio cartografico online PercorsoKm / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Anselmo+Martoni,+Molinella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Baricella ⇄ Budrio",
+      "da_id": 1,
+      "a_id": 2,
+      "da_punto": "Baricella (BO) - Piazza Carducci",
+      "a_punto": "Budrio (BO) - Piazza Filopanti",
+      "distanza_km": 12.0,
+      "tempo_min": 15,
+      "viabilita": "SP5 / SP6",
+      "fonte_servizio": "Servizio cartografico online Tuttitalia / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Filopanti,+Budrio,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Baricella ⇄ Minerbio",
+      "da_id": 1,
+      "a_id": 3,
+      "da_punto": "Baricella (BO) - Piazza Carducci",
+      "a_punto": "Minerbio (BO) - Piazza C.A. Dalla Chiesa",
+      "distanza_km": 5.0,
+      "tempo_min": 8,
+      "viabilita": "SP5 (collegamento diretto)",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / PercorsoKm",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Baricella ⇄ Medicina",
+      "da_id": 1,
+      "a_id": 4,
+      "da_punto": "Baricella (BO) - Piazza Carducci",
+      "a_punto": "Medicina (BO) - Piazza Garibaldi",
+      "distanza_km": 20.5,
+      "tempo_min": 25,
+      "viabilita": "SP5 / SP253",
+      "fonte_servizio": "Servizio cartografico online Tuttitalia / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Baricella ⇄ Argenta",
+      "da_id": 1,
+      "a_id": 5,
+      "da_punto": "Baricella (BO) - Piazza Carducci",
+      "a_punto": "Argenta (FE) - Piazza Garibaldi",
+      "distanza_km": 30.5,
+      "tempo_min": 28,
+      "viabilita": "SP5 / SP10 (via Molinella)",
+      "fonte_servizio": "Servizio cartografico online IndicazioniStradali / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carducci,+Baricella,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Budrio ⇄ Minerbio",
+      "da_id": 2,
+      "a_id": 3,
+      "da_punto": "Budrio (BO) - Piazza Filopanti",
+      "a_punto": "Minerbio (BO) - Piazza C.A. Dalla Chiesa",
+      "distanza_km": 14.0,
+      "tempo_min": 16,
+      "viabilita": "SP20 / SP5",
+      "fonte_servizio": "Servizio cartografico online ViaMichelin / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Budrio ⇄ Medicina",
+      "da_id": 2,
+      "a_id": 4,
+      "da_punto": "Budrio (BO) - Piazza Filopanti",
+      "a_punto": "Medicina (BO) - Piazza Garibaldi",
+      "distanza_km": 12.0,
+      "tempo_min": 15,
+      "viabilita": "SP253 (San Vitale)",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / DistanzeChilometriche.net",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Budrio ⇄ Argenta",
+      "da_id": 2,
+      "a_id": 5,
+      "da_punto": "Budrio (BO) - Piazza Filopanti",
+      "a_punto": "Argenta (FE) - Piazza Garibaldi",
+      "distanza_km": 31.0,
+      "tempo_min": 28,
+      "viabilita": "SP6 / SP10 (via Molinella)",
+      "fonte_servizio": "Servizio cartografico online PercorsoMigliore / Rome2rio",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Filopanti,+Budrio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Minerbio ⇄ Medicina",
+      "da_id": 3,
+      "a_id": 4,
+      "da_punto": "Minerbio (BO) - Piazza C.A. Dalla Chiesa",
+      "a_punto": "Medicina (BO) - Piazza Garibaldi",
+      "distanza_km": 23.0,
+      "tempo_min": 25,
+      "viabilita": "SP5 / SP253",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / PercorsoMigliore",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Medicina,+BO&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Minerbio ⇄ Argenta",
+      "da_id": 3,
+      "a_id": 5,
+      "da_punto": "Minerbio (BO) - Piazza C.A. Dalla Chiesa",
+      "a_punto": "Argenta (FE) - Piazza Garibaldi",
+      "distanza_km": 33.0,
+      "tempo_min": 35,
+      "viabilita": "SP5 / SP10 / SS16",
+      "fonte_servizio": "Servizio cartografico online Rome2rio / PercorsoKm",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Carlo+Alberto+Dalla+Chiesa,+Minerbio,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    },
+    {
+      "tratta": "Medicina ⇄ Argenta",
+      "da_id": 4,
+      "a_id": 5,
+      "da_punto": "Medicina (BO) - Piazza Garibaldi",
+      "a_punto": "Argenta (FE) - Piazza Garibaldi",
+      "distanza_km": 26.0,
+      "tempo_min": 30,
+      "viabilita": "SP253 / SP10 / SS16",
+      "fonte_servizio": "Servizio cartografico online ViaMichelin / DistanzeChilometriche.net",
+      "url_percorso_diretto": "https://www.google.com/maps/dir/?api=1&origin=Piazza+Garibaldi,+Medicina,+BO&destination=Piazza+Garibaldi,+Argenta,+FE&travelmode=driving",
+      "data_rilevazione": "29 Ottobre 2026",
+      "stato_dato": "Distanza da motore cartografico online da verificare sul campo"
+    }
+  ]
+}

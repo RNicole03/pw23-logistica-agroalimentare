@@ -1,6 +1,6 @@
 /**
  * Project Work Pegaso PW 23 - Script JavaScript per Dashboard Logistica
- * Project Work Pegaso PW 23
+ * Autore: Nicole Rocchi (Matr. ***REMOVED***)
  * Funzionamento 100% nativo (Vanilla JS) - Nessuna libreria o CDN esterna
  */
 
@@ -70,7 +70,7 @@ function getSvgCoords(lat, lon, width = 800, height = 460) {
     // Bounding box geografica
     const minLat = 44.4600;
     const maxLat = 44.6650;
-    const minLon = 44.4600 ? 11.4500 : 11.4500;
+    const minLon = 11.4500;
     const maxLon = 11.8600;
     
     const padX = 70;
@@ -78,7 +78,10 @@ function getSvgCoords(lat, lon, width = 800, height = 460) {
     
     const x = padX + ((lon - minLon) / (maxLon - minLon)) * (width - 2 * padX);
     // Latitudine invertita (maxLat in alto)
-    const y = height - padY - ((lat - minLat) / (maxLat - minLat)) * (height - 2 * padY);
+    // Riserviamo la fascia inferiore alla legenda, così non copre i nodi
+    // e le relative etichette (in particolare Medicina).
+    const mapHeight = height - 84;
+    const y = mapHeight - padY - ((lat - minLat) / (maxLat - minLat)) * (mapHeight - 2 * padY);
     
     return { x: Math.round(x), y: Math.round(y) };
 }
@@ -169,28 +172,37 @@ function drawRouteMap() {
             `;
         } else {
             // Clienti (cerchio blu con carico)
+            const nameX = node.id === 1 ? pt.x - 17 : pt.x;
+            const nameAnchor = node.id === 1 ? "end" : "middle";
+            const nameY = node.id === 1 ? pt.y - 12 : pt.y - 16;
+            const demandX = node.id === 1 ? pt.x - 17 : pt.x;
+            const demandAnchor = node.id === 1 ? "end" : "middle";
+            const demandY = node.id === 1 ? pt.y - 27 : pt.y + 22;
             html += `
                 <g filter="url(#shadow)">
                     <circle cx="${pt.x}" cy="${pt.y}" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="2.5" />
                     <circle cx="${pt.x}" cy="${pt.y}" r="5" fill="#3b82f6" />
-                    <text x="${pt.x}" y="${pt.y - 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2937">${node.name}</text>
-                    <text x="${pt.x}" y="${pt.y + 22}" text-anchor="middle" font-size="10" font-weight="600" fill="#4b5563">${node.demand} cass. (${node.demand*10} kg)</text>
+                    <text x="${nameX}" y="${nameY}" text-anchor="${nameAnchor}" font-size="11" font-weight="700" fill="#1f2937">${node.name}</text>
+                    <text x="${demandX}" y="${demandY}" text-anchor="${demandAnchor}" font-size="10" font-weight="600" fill="#4b5563">${node.demand} cass. (${node.demand*10} kg)</text>
                 </g>
             `;
         }
     });
     
-    // Legenda schematica in basso a sinistra
+    // Legenda compatta nella fascia inferiore riservata, sotto tutti i nodi.
+    const legendWidth = Math.min(265, width - 32);
+    const legendX = 16;
+    const legendY = height - 72;
     html += `
-        <g transform="translate(20, 375)">
-            <rect width="260" height="75" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1" />
-            <text x="12" y="18" font-size="11" font-weight="700" fill="#1e293b">LEGENDA TRACCIATI:</text>
-            <line x1="15" y1="32" x2="45" y2="32" stroke="#2563eb" stroke-width="3" />
-            <text x="55" y="36" font-size="10.5" fill="#1e293b">S1: Singolo Veicolo (87.5 km)</text>
-            <line x1="15" y1="50" x2="45" y2="50" stroke="#d97706" stroke-width="3" />
-            <text x="55" y="54" font-size="10.5" fill="#1e293b">S2 - V1 Ovest: Baric.-Minerb.-Budrio (51 km)</text>
-            <line x1="15" y1="66" x2="45" y2="66" stroke="#7c3aed" stroke-width="3" />
-            <text x="55" y="70" font-size="10.5" fill="#1e293b">S2 - V2 Sud-Est: Medic.-Argenta (64 km)</text>
+        <g transform="translate(${legendX}, ${legendY})">
+            <rect width="${legendWidth}" height="70" rx="7" fill="#ffffff" fill-opacity="0.97" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="12" y="14" font-size="10" font-weight="700" fill="#1e293b">LEGENDA TRACCIATI</text>
+            <line x1="14" y1="28" x2="38" y2="28" stroke="#2563eb" stroke-width="3" />
+            <text x="47" y="32" font-size="9" fill="#1e293b">S1: Veicolo singolo (87,5 km)</text>
+            <line x1="14" y1="45" x2="38" y2="45" stroke="#d97706" stroke-width="3" />
+            <text x="47" y="49" font-size="9" fill="#1e293b">S2: V1 Ovest (51 km)</text>
+            <line x1="14" y1="62" x2="38" y2="62" stroke="#7c3aed" stroke-width="3" />
+            <text x="47" y="66" font-size="9" fill="#1e293b">S2: V2 Sud-Est (64 km)</text>
         </g>
     `;
     
@@ -207,7 +219,7 @@ function updateRouteInfo() {
             <div class="stat-box s1-accent">
                 <div class="stat-label">Scenario 1 - Singolo Veicolo 35q (TSP)</div>
                 <div class="stat-value">87.5 km</div>
-                <div class="stat-sub">Tempo guida: 107 min (1.78 h) | Servizio totale: 2.78 h</div>
+                <div class="stat-sub">Tempo guida: 1 ora e 47 minuti | Servizio totale: 2 ore e 47 minuti</div>
             </div>
             <div style="margin-top: 0.75rem;">
                 <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #1e3a8a;">Sequenza tappe del tour ottimo:</h4>
@@ -228,23 +240,23 @@ function updateRouteInfo() {
                 <div class="stat-box s2-accent">
                     <div class="stat-label">Veicolo 1 (Cluster Ovest)</div>
                     <div class="stat-value">51.0 km</div>
-                    <div class="stat-sub">Tempo guida: 60 min | Servizio: 1.60 h | Carico: 75/85 cass. (88.2%)</div>
+                    <div class="stat-sub">Tempo guida: 1 ora | Servizio: 1 ora e 36 minuti | Carico: 75/85 cass. (88.2%)</div>
                 </div>
                 <div class="stat-box" style="border-left: 4px solid #7c3aed; background-color: #faf5ff;">
                     <div class="stat-label">Veicolo 2 (Cluster Sud-Est)</div>
                     <div class="stat-value">64.0 km</div>
-                    <div class="stat-sub">Tempo guida: 77 min | Servizio: 1.68 h | Carico: 65/85 cass. (76.5%)</div>
+                    <div class="stat-sub">Tempo guida: 1 ora e 17 minuti | Servizio: 1 ora e 41 minuti | Carico: 65/85 cass. (76.5%)</div>
                 </div>
             </div>
             <div style="margin-top: 0.75rem;">
                 <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #78350f;">Itinerari dei due veicoli:</h4>
                 <div class="route-step-card" style="border-left-color: #d97706;">
                     <strong>V1 (Ovest):</strong> Molinella &rarr; Baricella (25 c.) &rarr; Minerbio (20 c.) &rarr; Budrio (30 c.) &rarr; Molinella
-                    <div style="font-size: 0.8rem; color: #64748b;">Distanza: 51.0 km | Tempo: 60 min guida + 36 min scarico = 96 min (1.60 h)</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Distanza: 51.0 km | Tempo: 1 ora di guida + 36 min di scarico = 1 ora e 36 minuti</div>
                 </div>
                 <div class="route-step-card" style="border-left-color: #7c3aed;">
                     <strong>V2 (Sud-Est):</strong> Molinella &rarr; Medicina (35 c.) &rarr; Argenta (30 c.) &rarr; Molinella
-                    <div style="font-size: 0.8rem; color: #64748b;">Distanza: 64.0 km | Tempo: 77 min guida + 24 min scarico = 101 min (1.68 h)</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Distanza: 64.0 km | Tempo: 1 ora e 17 min di guida + 24 min di scarico = 1 ora e 41 minuti</div>
                 </div>
             </div>
             <div class="callout warning" style="margin-top: 0.5rem;">
@@ -257,12 +269,12 @@ function updateRouteInfo() {
                 <div class="stat-box s1-accent">
                     <div class="stat-label">Scenario 1 (1 Veicolo 35q)</div>
                     <div class="stat-value">87.5 km</div>
-                    <div class="stat-sub">Tempo servizio: 2.78 h | Costo chilometrico minore</div>
+                    <div class="stat-sub">Tempo servizio: 2 ore e 47 minuti | Costo chilometrico minore</div>
                 </div>
                 <div class="stat-box s2-accent">
                     <div class="stat-label">Scenario 2 (2 Veicoli compatti)</div>
                     <div class="stat-value">115.0 km</div>
-                    <div class="stat-sub">Makespan: 1.68 h (-39.5%) | Freschezza & Rapidit&agrave;</div>
+                    <div class="stat-sub">Completamento: 1 ora e 41 minuti (-39.5%) | Freschezza & Rapidit&agrave;</div>
                 </div>
             </div>
             <div class="table-responsive" style="margin-top: 0.75rem;">
@@ -272,9 +284,9 @@ function updateRouteInfo() {
                     </thead>
                     <tbody>
                         <tr><td>Distanza totale</td><td><strong>87.5 km</strong></td><td>115.0 km</td><td>+27.5 km (+31.4%)</td></tr>
-                        <tr><td>Tempo di guida complessivo</td><td><strong>107 min (1.78 h)</strong></td><td>137 min (2.28 h)</td><td>+30 min (+28.0%)</td></tr>
-                        <tr><td>Ore lavoro autisti retribuite</td><td><strong>2.78 ore</strong></td><td>3.28 ore</td><td>+0.50 ore (+18.0%)</td></tr>
-                        <tr><td>Tempo completamento servizio (Makespan)</td><td>167 min (2.78 h)</td><td><strong>101 min (1.68 h)</strong></td><td><strong>-66 min (-39.5%)</strong></td></tr>
+                        <tr><td>Tempo di guida complessivo</td><td><strong>1 ora e 47 minuti</strong></td><td>2 ore e 17 minuti</td><td>+30 minuti (+28.0%)</td></tr>
+                        <tr><td>Ore lavoro autisti retribuite</td><td><strong>2 ore e 47 minuti</strong></td><td>3 ore e 17 minuti</td><td>+30 minuti (+18.0%)</td></tr>
+                        <tr><td>Tempo completamento servizio</td><td>2 ore e 47 minuti</td><td><strong>1 ora e 41 minuti</strong></td><td><strong>-66 minuti (-39.5%)</strong></td></tr>
                         <tr><td>Capacit&agrave; residua flotta</td><td>20 cassette (12.5%)</td><td>30 cassette (17.6%)</td><td>+10 cassette</td></tr>
                     </tbody>
                 </table>
@@ -342,7 +354,7 @@ function recalculateCosts() {
     }
     
     // Break-even analitico di F2 con i parametri ckm e ch correnti
-    const f2_be = (f1 - ckm * (d2 - d1) - ch * (h2 - h1)) / 2.0;
+    const f2_be = (f1 - ckm * (d2 - d1) - ch * (h2_exact - h1_exact)) / 2.0;
     document.getElementById("dynamic-f2-be").innerText = `${f2_be.toFixed(2)} €/giorno`;
     
     drawCostBars(costFix1, costKm1, costLabor1, costFix2, costKm2, costLabor2);
@@ -507,16 +519,13 @@ function drawSensitivityCanvas(currentCkm, currentCh, currentF1, currentF2) {
 
 // Inizializzazione eventi al caricamento DOM
 document.addEventListener("DOMContentLoaded", () => {
-    drawRouteMap();
-    updateRouteInfo();
-    recalculateCosts();
-    
     // Pulsanti cambio vista mappa
     document.querySelectorAll(".btn-tab").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-            document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
-            e.target.classList.add("active");
-            currentView = e.target.getAttribute("data-view");
+        btn.addEventListener("click", (event) => {
+            const selectedButton = event.currentTarget;
+            document.querySelectorAll(".btn-tab").forEach(button => button.classList.remove("active"));
+            selectedButton.classList.add("active");
+            currentView = selectedButton.getAttribute("data-view");
             drawRouteMap();
             updateRouteInfo();
         });
@@ -535,4 +544,10 @@ document.addEventListener("DOMContentLoaded", () => {
         drawRouteMap();
         recalculateCosts();
     });
+
+    // Render iniziale dopo aver collegato i controlli, così un errore in un
+    // grafico non impedisce ai pulsanti della mappa di continuare a funzionare.
+    drawRouteMap();
+    updateRouteInfo();
+    recalculateCosts();
 });

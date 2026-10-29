@@ -3,6 +3,8 @@
 **Università Telematica Pegaso**  
 **Corso di Laurea:** Informatica per le Aziende Digitali (L-31)  
 **Tema n. 1:** La digitalizzazione dell'impresa  
+**Candidata:** Nicole Rocchi  
+**Matricola:** ***REMOVED***  
 **Anno Accademico:** 2026/2027  
 **Sessione:** Ordinaria Primaverile (Aprile - Maggio 2027)  
 
@@ -16,7 +18,7 @@ Il presente Project Work affronta un problema concreto di logistica distributiva
 
 è stato sviluppato un applicativo software in linguaggio **Python** che individua la soluzione ottima globale tramite un approccio deterministico ad **enumerazione completa (brute-force esatto)**, escludendo l'uso di euristiche approssimate o solutori commerciali chiusi.
 
-L'istanza è basata su un caso territoriale didattico:
+L'istanza è personalizzata sul territorio reale della studentessa:
 - **Sede Deposito Centrale:** Molinella (BO)
 - **Impresa simulata:** *AgroBio Valli Bolognesi S.r.l.* (distribuzione di ortofrutta biologica a km 0 in cassette da 10 kg a temperatura controllata);
 - **Clienti serviti:** 5 esercizi commerciali e gruppi d'acquisto in comuni limitrofi reali della pianura bolognese/ferrarese:
@@ -37,19 +39,19 @@ L'istanza è basata su un caso territoriale didattico:
 - **Metodo:** Enumerazione completa di tutte le $5! = 120$ permutazioni dei clienti.
 - **Percorso Ottimo:** Molinella &rarr; Baricella &rarr; Minerbio &rarr; Budrio &rarr; Medicina &rarr; Argenta &rarr; Molinella.
 - **Distanza Totale:** **87.5 km**.
-- **Tempo di Guida:** 107 minuti (1.78 ore).
-- **Tempo Totale di Servizio (incluso scarico):** 2.78 ore.
+- **Tempo di Guida:** 1 ora e 47 minuti.
+- **Tempo Totale di Servizio (incluso scarico):** 2 ore e 47 minuti.
 
 ### Scenario 2: Due Veicoli Identici di Capacità Inferiore (Furgoni Compatti)
 - **Capacità per Veicolo:** 85 cassette ($85 < 140$, un solo veicolo non è sufficiente; $2 \times 85 = 170 \ge 140$, due veicoli sono strettamente necessari).
 - **Metodo:** Partizionamento esaustivo in cluster ammissibili ed enumerazione dei percorsi per ciascun mezzo.
 - **Partizione Ottima:**
   - **Veicolo 1 (Cluster Ovest):** Molinella &rarr; Baricella &rarr; Minerbio &rarr; Budrio &rarr; Molinella  
-    *Carico: 75 cassette (88.2%) | Distanza: 51.0 km | Tempo Servizio: 1.60 ore*
+    *Carico: 75 cassette (88.2%) | Distanza: 51.0 km | Tempo Servizio: 1 ora e 36 minuti*
   - **Veicolo 2 (Cluster Sud-Est):** Molinella &rarr; Medicina &rarr; Argenta &rarr; Molinella  
-    *Carico: 65 cassette (76.5%) | Distanza: 64.0 km | Tempo Servizio: 1.68 ore*
+    *Carico: 65 cassette (76.5%) | Distanza: 64.0 km | Tempo Servizio: 1 ora e 41 minuti*
 - **Distanza Totale Combinata:** **115.0 km** (+27.5 km rispetto a S1).
-- **Tempo di Completamento in Parallelo (Makespan):** **1.68 ore (101 minuti)** (-66 minuti rispetto a S1, abbattimento del 39.5% sul tempo massimo di consegna ai clienti!).
+- **Tempo di Completamento in Parallelo:** **1 ora e 41 minuti** (-66 minuti rispetto a S1, abbattimento del 39.5% sul tempo massimo di consegna ai clienti!).
 
 ---
 
@@ -82,9 +84,9 @@ Parametri base:
 ## 4. Struttura dei File del Progetto
 
 ```
-pw23-logistica-agroalimentare/
+progetto pegaso/
 ├── data/
-│   ├── istanza_logistica.json       # Dataset con nodi, matrici, coordinate e ipotesi
+│   ├── istanza_logistica.json       # Dataset strutturato con nodi, matrici, coordinate e fonti
 │   ├── matrice_distanze.csv        # Matrice distanze stradali (km) in formato CSV
 │   ├── matrice_tempi.csv           # Matrice tempi di percorrenza (min) in formato CSV
 │   └── risultati_ottimizzazione.json # Risultati analitici calcolati dal programma Python
@@ -92,6 +94,7 @@ pw23-logistica-agroalimentare/
 ├── index.html                       # Dashboard HTML5 responsive interattiva per visualizzazione locale
 ├── styles.css                       # Foglio di stile CSS3 personalizzato
 ├── app.js                           # Motore JavaScript nativo per rendering SVG e ricalcolo costi
+├── Rapporto_Finale_PW23_Nicole_Rocchi.docx # Relazione finale compilata su template ufficiale Pegaso
 └── README.md                        # Presentazione e documentazione del progetto
 ```
 
@@ -134,21 +137,10 @@ Per visualizzarla:
 
 ---
 
-## 6. Pubblicazione su Repository GitHub (Istruzioni per lo Studente)
+## 6. Repository GitHub e accesso
 
-Se si desidera rendere pubblico il progetto su GitHub:
-1. Creare una nuova repository pubblica su GitHub denominata ad esempio `pw23-logistica-agroalimentare`.
-2. Inizializzare git ed effettuare il push:
-   ```bash
-   git init
-   git add .
-   git commit -m "Project Work Pegaso PW 23 - logistica agroalimentare"
-   git branch -M main
-   git remote add origin https://github.com/RNicole03/pw23-logistica-agroalimentare.git
-   git push -u origin main
-   ```
-3. Abilitare **GitHub Pages** (dalle impostazioni della repository, sezione *Pages*, selezionare branch `main` e root `/`) per visualizzare la pagina online all'indirizzo:
-   URL GitHub Pages mostrato nelle impostazioni del repository dopo l’attivazione.
+La repository del progetto è disponibile all’indirizzo [pw23-logistica-agroalimentare](https://github.com/RNicole03/pw23-logistica-agroalimentare) ed è privata. Il link non concede accesso automatico: il docente potrà consultare i file solo se invitato come collaboratore con il proprio account GitHub.
 
+La dashboard `index.html` può essere aperta localmente seguendo le istruzioni della sezione precedente. Non è indicata una pagina GitHub Pages pubblica: l’eventuale accesso online dipende dalle impostazioni della repository e dalla disponibilità del servizio per repository private.
 
-> Nota per la pubblicazione: questa copia contiene il codice, la dashboard e i dati necessari all’esecuzione. Il rapporto DOCX/PDF, il template Pegaso e gli allegati personali sono esclusi.
+La repository contiene il codice, i dati e la dashboard. Il rapporto DOCX/PDF, il template Pegaso e gli allegati personali sono conservati separatamente nella cartella locale del progetto.

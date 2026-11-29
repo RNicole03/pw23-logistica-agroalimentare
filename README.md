@@ -138,8 +138,6 @@ Per visualizzarla:
 
 ## 6. Repository GitHub e accesso
 
-La repository pubblica del progetto è disponibile all’indirizzo [pw23-logistica-agroalimentare](https://github.com/RNicole03/pw23-logistica-agroalimentare). Il codice, i dati e la dashboard sono consultabili da chiunque apra il link.
+La repository del progetto è disponibile all’indirizzo [pw23-logistica-agroalimentare](https://github.com/RNicole03/pw23-logistica-agroalimentare). L’accesso ai file dipende dalla visibilità impostata su GitHub.
 
-La dashboard `index.html` può essere aperta localmente seguendo le istruzioni della sezione precedente. La dashboard `index.html` si apre localmente seguendo le istruzioni della sezione precedente. GitHub Pages non è configurato: il link apre la repository e i suoi file, non una versione del sito pubblicata online.
-
-La repository contiene il codice, i dati e la dashboard. Il rapporto DOCX/PDF, il template Pegaso e gli allegati personali sono conservati separatamente nella cartella locale del progetto.
+La dashboard `index.html` può essere aperta localmente seguendo le istruzioni della sezione precedente. GitHub Pages non è configurato: il link apre la repository e i suoi file, non una versione del sito pubblicata online. Il rapporto DOCX/PDF, il template Pegaso e gli allegati personali sono conservati separatamente nella cartella locale del progetto.

@@ -1,6 +1,6 @@
 /**
  * Project Work Pegaso PW 23 - Script JavaScript per Dashboard Logistica
- * Autore: Nicole Rocchi (Matr. ***REMOVED***)
+ * Autore: Nicole Rocchi
  * Funzionamento 100% nativo (Vanilla JS) - Nessuna libreria o CDN esterna
  */
 

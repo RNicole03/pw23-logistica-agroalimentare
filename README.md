@@ -4,7 +4,6 @@
 **Corso di Laurea:** Informatica per le Aziende Digitali (L-31)  
 **Tema n. 1:** La digitalizzazione dell'impresa  
 **Candidata:** Nicole Rocchi  
-**Matricola:** ***REMOVED***  
 **Anno Accademico:** 2026/2027  
 **Sessione:** Ordinaria Primaverile (Aprile - Maggio 2027)  
 
@@ -139,8 +138,8 @@ Per visualizzarla:
 
 ## 6. Repository GitHub e accesso
 
-La repository del progetto è disponibile all’indirizzo [pw23-logistica-agroalimentare](https://github.com/RNicole03/pw23-logistica-agroalimentare) ed è privata. Il link non concede accesso automatico: il docente potrà consultare i file solo se invitato come collaboratore con il proprio account GitHub.
+La repository pubblica del progetto è disponibile all’indirizzo [pw23-logistica-agroalimentare](https://github.com/RNicole03/pw23-logistica-agroalimentare). Il codice, i dati e la dashboard sono consultabili da chiunque apra il link.
 
-La dashboard `index.html` può essere aperta localmente seguendo le istruzioni della sezione precedente. Non è indicata una pagina GitHub Pages pubblica: l’eventuale accesso online dipende dalle impostazioni della repository e dalla disponibilità del servizio per repository private.
+La dashboard `index.html` può essere aperta localmente seguendo le istruzioni della sezione precedente. La dashboard `index.html` si apre localmente seguendo le istruzioni della sezione precedente. GitHub Pages non è configurato: il link apre la repository e i suoi file, non una versione del sito pubblicata online.
 
 La repository contiene il codice, i dati e la dashboard. Il rapporto DOCX/PDF, il template Pegaso e gli allegati personali sono conservati separatamente nella cartella locale del progetto.
